@@ -1,0 +1,115 @@
+================================================
+SEPARATE INSTALL COMMANDS — PICK WHAT YOU NEED
+================================================
+
+------------------------------------------------
+PIP INSTALL COMMANDS
+------------------------------------------------
+
+# numpy (pin 1.26.4 — required by sklearn)
+pip install "numpy==1.26.4" --break-system-packages
+
+# pandas
+pip install pandas --break-system-packages
+
+# scipy
+pip install scipy --break-system-packages
+
+# scikit-learn
+pip install scikit-learn --break-system-packages
+
+# tensorflow (2.16.1 — numpy-1.x compatible)
+pip install "tensorflow==2.16.1" --break-system-packages
+
+# ml_dtypes (only if tensorflow fails with ml_dtypes error)
+pip install "ml_dtypes==0.3.2" --break-system-packages
+
+# keras (only if tensorflow complains about keras)
+pip install "keras==3.3.3" --break-system-packages
+
+------------------------------------------------
+APT INSTALL COMMANDS (offline-safe alternative)
+------------------------------------------------
+
+# numpy
+sudo apt install -y python3-numpy
+
+# pandas
+sudo apt install -y python3-pandas
+
+# scipy
+sudo apt install -y python3-scipy
+
+# scikit-learn
+sudo apt install -y python3-sklearn
+
+# tensorflow -> NOT available in apt, must use pip:
+# pip install "tensorflow==2.16.1" --break-system-packages
+
+------------------------------------------------
+VERIFY EACH AFTER INSTALL
+------------------------------------------------
+
+python3 -c "import numpy; print('numpy', numpy.__version__)"
+python3 -c "import pandas; print('pandas', pandas.__version__)"
+python3 -c "import scipy; print('scipy', scipy.__version__)"
+python3 -c "import sklearn; print('sklearn', sklearn.__version__)"
+python3 -c "import tensorflow as tf; print('tensorflow', tf.__version__)"
+
+------------------------------------------------
+WHICH FILE NEEDS WHICH PACKAGE
+------------------------------------------------
+
+and.py                  -> numpy
+or.py                   -> numpy
+nand_nor.py             -> numpy
+xor.py                  -> numpy, tensorflow
+iris.py                 -> numpy, scikit-learn, tensorflow
+diabetes.py             -> pandas, scikit-learn, tensorflow
+heart.py                -> pandas, scikit-learn, tensorflow
+find_s.py               -> pandas
+candidate_elimination.py-> pandas
+multinomial_nb.py       -> pandas, scikit-learn
+student_nb.py           -> pandas, scikit-learn
+weather_nb.py           -> pandas, scikit-learn
+rf_mnist.py             -> scikit-learn
+rf_mentalhealth.py      -> pandas, scikit-learn
+rf_customer.py          -> pandas, scikit-learn
+knn_sugar.py            -> pandas, scikit-learn
+knn_brightness.py       -> pandas, scikit-learn
+knn_iris.py             -> pandas, scikit-learn
+knn_student.py          -> pandas, scikit-learn
+
+------------------------------------------------
+MINIMUM SET TO RUN ALL 19 FILES
+------------------------------------------------
+
+pip install "numpy==1.26.4" --break-system-packages
+pip install pandas --break-system-packages
+pip install scipy --break-system-packages
+pip install scikit-learn --break-system-packages
+pip install "tensorflow==2.16.1" --break-system-packages
+pip install "numpy==1.26.4" --break-system-packages --force-reinstall
+
+------------------------------------------------
+FRESH MACHINE FULL SEQUENCE
+------------------------------------------------
+
+git clone https://github.com/pallavi-dhadage/gpuking.git && cd gpuking
+sudo apt install -y python3-numpy python3-pandas python3-scipy python3-sklearn
+pip install "numpy==1.26.4" --break-system-packages
+pip install "tensorflow==2.16.1" --break-system-packages
+pip install "numpy==1.26.4" --break-system-packages --force-reinstall
+python3 -c "import numpy, pandas, scipy, sklearn, tensorflow as tf; print('READY', tf.__version__)"
+
+------------------------------------------------
+DO NOT INSTALL (breaks setup)
+------------------------------------------------
+
+tensorflow (without version pin)  -> pulls 2.22, needs numpy 2.x
+keras (standalone, without pin)   -> same problem
+ml_dtypes (latest)                -> requires numpy 2.x
+
+================================================
+END
+================================================
