@@ -6,6 +6,12 @@ SEPARATE INSTALL COMMANDS — PICK WHAT YOU NEED
 PIP INSTALL COMMANDS
 ------------------------------------------------
 
+# Create a virtual environment
+python3 -m venv venv
+source venv/bin/activate
+pip3 install <dependencies_name>
+
+
 # numpy (pin 1.26.4 — required by sklearn)
 pip install "numpy==1.26.4" --break-system-packages
 
